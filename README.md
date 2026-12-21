@@ -565,6 +565,7 @@ cmd /c ".\bin\eventos.exe < testes\t01.in > resultado.out"
 
 ## Vídeo de Execução
 
+https://github.com/user-attachments/assets/16bebac9-dcd5-4735-9711-c3b6cdd7cc8a
 
 ## Voltar ao Início
 
