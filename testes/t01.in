@@ -1,0 +1,18 @@
+ARVORE
+LISTAR
+CRIAR 13 2 Minicurso_Ciberseguranca
+CRIAR 11 2 Minicurso_Logica_Matematica
+CRIAR 11 5 Oficina_Programacao_Orientada_a_Objeto
+CRIAR 12 4 Minicurso_Redes_Neurais
+CRIAR 10 3 Oficina_Reconhecimento_Facial
+INSCREVER 10 101 Carlos
+INSCREVER 10 102 Pedro
+INSCREVER 11 103 Eduardo
+INSCREVER 12 104 Felipe
+INSCREVER 12 104 Leonardo
+BUSCAR 10
+BUSCAR 11
+BUSCAR 99
+LISTAR
+ARVORE
+FIM
