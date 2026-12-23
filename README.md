@@ -8,9 +8,15 @@
 
 ## Resumo
 
-O sistema desenvolvido em C11 tem como objetivo **gerenciar as atividades de uma Semana Universitária**. Sendo assim, ele é responsável por criar atividades, inscrever pessoas nas atividades (sendo que o aluno pode ser alocado na lista de inscritos ou na fila de espera, a depender da quantidade de vagas disponíveis), cancelar pessoas nas atividades (sendo que o aluno pode ser removido da lista de inscritos ou da fila de espera), aumentar a capacidade de atividades, promover alunos entre a fila de espera e a lista de inscritos, buscar atividades, imprimir a lista de inscritos e a fila de espera, imprimir a situação atual da árvore que contém as atividades (imprime o número de nós e a altura), gerenciar e imprimir o histórico e imprimir um relatório que mostra o resumo das atividades. O usuário consegue executar os comandos escrevendo-os em um arquivo, compilando o código e executando o programa com esse arquivo de entrada.
+O sistema foi desenvolvido em **linguagem C** (versão: C11) e permite o gerenciamento das atividades de uma Semana Universitária. Seus principais recursos são:
 
-Para poder realizar todas essas operações, o programa apresenta várias estruturas de dados, como listas encadeadas, filas e uma AVL (a ABB foi substituída por uma AVL, a fim de evitar o seu degeneramento, o que poderia causar um impacto na complexidade). Abaixo segue uma tabela mostrando, de forma resumida, quais estruturas de dados foram utilizadas e as suas funções no sistema.
+ - Criação de atividades;
+ - Inscrição e cancelamento de alunos em atividades;
+ - Aumento da capacidade de atividades;
+ - Consulta de inscritos e esperantes de uma atividade;
+ - Consulta do histórico e do estado da árvore de atividades.
+
+Para poder proporcionar esses recursos, foram implementadas estruturas de dados:
 
 | Estrutura do Sistema | Estrutura de Dados Correspondente | Responsabilidade |
 | :---: | :---: | :--- |
@@ -46,6 +52,32 @@ Abaixo seguem todos os comandos disponíveis para o usuário.
 | HISTORICO | Imprime no arquivo de saída HISTORICO *quantidade_de_eventos*. Em seguida, imprime para cada evento a seguinte linha: EVENTO *numero_sequencial_do_evento tipo_de_evento codigo_da_atividade matricula_do_aluno*. A impressão das linhas é feita em ordem cronológica. Os eventos CADASTRO e AUMENTO_CAPACIDADE usam *matricula_do_aluno* = *0*. Caso não haja eventos no histórico, é impresso HISTORICO *0*. | HISTORICO |
 | RELATORIO | Imprime no arquivo de saída RELATORIO *quantidade_de_atividades*. Em seguida, para cada atividade, imprime RESUMO *codigo_da_atividade capacidade quantidade_de_alunos_na_lista_de_inscritos quantidade_de_alunos_na_fila_de_espera*. A impressão é feita em ordem crescente de código. Caso não haja atividades, é impresso RELATORIO *0*. | RELATORIO |
 | FIM | Imprime no arquivo de saída FIM, libera a memória e encerra o programa. **Nenhum outro comando é executado após a leitura do comando FIM**. | FIM |
+
+## Instruções de Execução
+
+Para compilar o código e executar um arquivo deve-se fazer:
+
+### No ambiente Linux:
+
+Insira no terminal:
+```bash
+make clean
+make
+./bin/eventos < testes/t01.in > resultado.out
+```
+
+### No ambiente Windows (PowerShell):
+
+Insira no terminal:
+```powershell
+mkdir -Force bin
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 src/main.c src/atividade.c src/abb.c src/lista.c src/fila.c src/historico.c -o bin/eventos.exe
+cmd /c ".\bin\eventos.exe < testes\t01.in > resultado.out"
+```
+
+## Vídeo de Execução
+
+https://github.com/user-attachments/assets/16bebac9-dcd5-4735-9711-c3b6cdd7cc8a
 
 ## Organização do Código
 
@@ -83,34 +115,9 @@ Sistema de Gerenciamento de Atividades da Semana Universitária/
 ├── assets/
 │
 ├── Makefile
+├── DOCUMENTACAO.md
 └── README.md
 ```
-
-## Instruções de Execução
-
-Para compilar o código e executar um arquivo deve-se fazer:
-
-### No ambiente Linux:
-
-Insira no terminal:
-```bash
-make clean
-make
-./bin/eventos < testes/t01.in > resultado.out
-```
-
-### No ambiente Windows (PowerShell):
-
-Insira no terminal:
-```powershell
-mkdir -Force bin
-gcc -std=c11 -Wall -Wextra -Wpedantic -O2 src/main.c src/atividade.c src/abb.c src/lista.c src/fila.c src/historico.c -o bin/eventos.exe
-cmd /c ".\bin\eventos.exe < testes\t01.in > resultado.out"
-```
-
-## Vídeo de Execução
-
-https://github.com/user-attachments/assets/16bebac9-dcd5-4735-9711-c3b6cdd7cc8a
 
 ## Voltar ao Início
 

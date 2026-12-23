@@ -6,6 +6,24 @@
 
 </div>
 
+## Sumário
+
+- [Resumo](#resumo)
+- [Interação com o Usuário](#interação-com-o-usuário)
+- [Organização do Código](#organização-do-código)
+- [Arquitetura dos TADs](#arquitetura-dos-tads)
+    - [Lista de Inscritos](#lista-de-inscritos)
+    - [Fila de Espera](#fila-de-espera)
+    - [Histórico](#histórico)
+    - [Atividade](#atividade)
+    - [Árvore de Atividade](#árvore-de-atividades)
+ - [Fluxos dos Sistemas](#fluxos-do-sistema)
+ - [Invariantes](#invariantes)
+ - [Complexidades](#complexidades)
+ - [Tabela de Testes](#tabela-de-testes)
+ - [Instruções de Execução](#instruções-de-execução)
+ - [Vídeo de Execução](#vídeo-de-execução)
+
 ## Resumo
 
 O sistema desenvolvido em C11 tem como objetivo **gerenciar as atividades de uma Semana Universitária**. Sendo assim, ele é responsável por criar atividades, inscrever pessoas nas atividades (sendo que o aluno pode ser alocado na lista de inscritos ou na fila de espera, a depender da quantidade de vagas disponíveis), cancelar pessoas nas atividades (sendo que o aluno pode ser removido da lista de inscritos ou da fila de espera), aumentar a capacidade de atividades, promover alunos entre a fila de espera e a lista de inscritos, buscar atividades, imprimir a lista de inscritos e a fila de espera, imprimir a situação atual da árvore que contém as atividades (imprime o número de nós e a altura), gerenciar e imprimir o histórico e imprimir um relatório que mostra o resumo das atividades. O usuário consegue executar os comandos escrevendo-os em um arquivo, compilando o código e executando o programa com esse arquivo de entrada.
@@ -47,6 +65,12 @@ Abaixo seguem todos os comandos disponíveis para o usuário.
 | RELATORIO | Imprime no arquivo de saída RELATORIO *quantidade_de_atividades*. Em seguida, para cada atividade, imprime RESUMO *codigo_da_atividade capacidade quantidade_de_alunos_na_lista_de_inscritos quantidade_de_alunos_na_fila_de_espera*. A impressão é feita em ordem crescente de código. Caso não haja atividades, é impresso RELATORIO *0*. | RELATORIO |
 | FIM | Imprime no arquivo de saída FIM, libera a memória e encerra o programa. **Nenhum outro comando é executado após a leitura do comando FIM**. | FIM |
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
+
 ## Organização do Código
 
 ```
@@ -83,8 +107,15 @@ Sistema de Gerenciamento de Atividades da Semana Universitária/
 ├── assets/
 │
 ├── Makefile
+├── DOCUMENTACAO.md
 └── README.md
 ```
+
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
 
 ## Arquitetura dos TADs
 
@@ -131,6 +162,12 @@ Abaixo segue uma explicação sobre cada função desse TAD.
 | `NoLista *buscarElementoLista(const ListaInscritos *lista, int matricula)` | Um nó é buscado na lista, por meio da verificação da matrícula e da utilização de um ponteiro `*aux`. Caso o elemento não esteja na lista, `NULL` é retornado. Há verificação para analisar se o ponteiro passado `*lista` é nulo. |
 | `int imprimirLista(const ListaInscritos *lista)` | As matrículas presentes na lista são impressas, por meio do auxílio do ponteiro `*aux`. Há verificação para analisar se o ponteiro passado `*lista` é nulo. |
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
+
 ### Fila de Espera
 
 O TAD da fila de espera foi implementado a partir de fila.h e fila.c. Segue descrição básica desse TAD.
@@ -174,6 +211,12 @@ Abaixo segue uma explicação sobre cada função desse TAD.
 | `int frontFila(const FilaEspera *fila, int *matricula, char *nome)` | Os ponteiros `*matricula` e `*nome` recebem a matrícula e o nome, respectivamente, do aluno do início da fila. Há verificação para analisar se `fila == NULL`, se `fila->inicio == NULL`, se `matricula == NULL` e `nome == NULL`. |
 | `int imprimirFila(const FilaEspera *fila)` | As matrículas presentes na fila são impressas, por meio do auxílio do ponteiro `*aux`. Há verificação para analisar se o ponteiro passado `*fila` é nulo. |
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
+
 ### Histórico
 
 O TAD do histórico foi implementado a partir de historico.h e historico.c. Segue descrição básica desse TAD.
@@ -212,6 +255,12 @@ Abaixo segue uma explicação sobre cada função desse TAD.
 | `int liberarHistorico(Historico *historico)` | Libera todo o histórico, por meio da liberação individual de cada nó e, ao final, `free(historico)`. Há verificação para analisar se o ponteiro passado `*historico` é nulo. |
 | `int inserirFimHistorico(Historico *historico, const char *tipo, int codigoAtividade, int matricula)` | Insere um novo nó ao final do histórico, passando os valores do novo nó e tratando o caso de inserção em um histórico vazio e em um histórico não vazio. Há verificação para analisar se o ponteiro passado `*historico` é nulo, se o tipo passado é nulo e para analisar se a alocação foi bem sucedida. |
 | `int imprimirHistorico(const Historico *historico)` | **É responsável por executar o comando HISTORICO**, fazendo isso por meio do ponteiro `*aux` que percorre todo o histórico. Há verificação para analisar se o ponteiro passado `*historico` é nulo. |
+
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
 
 ### Atividade
 
@@ -255,6 +304,12 @@ Abaixo segue uma explicação sobre cada função desse TAD.
 | `void imprimirInscritos(const Atividade *atividade)` | **É responsável por executar o comando INSCRITOS *codigo_da_atividade***, por meio da impressão de INSCRITOS *codigo_da_atividade quantidade_de_inscritos* e, em seguida, da chamada da função `imprimirLista`. Há verificação para analisar se `atividade == NULL`. |
 | `void imprimirEsperaAtividade(const Atividade *atividade)` | **É responsável por executar o comando ESPERA *codigo_da_atividade***, por meio da impressão de ESPERA *codigo_da_atividade quantidade_de_alunos_na_fila_de_espera* e, em seguida, da chamada da função `imprimirFila`. Há verificação para analisar se `atividade == NULL`. |
 | `void imprimirAtividade(const Atividade *atividade)` | Imprime a seguinte linha ATIVIDADE *codigo_da_atividade titulo capacidade quantidade_de_alunos_na_lista_de_inscritos quantidade_de_alunos_na_fila_de_espera*. Há verificação para analisar se `atividade == NULL`. |
+
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
 
 ### Árvore de Atividades
 
@@ -302,6 +357,12 @@ Abaixo segue uma explicação sobre cada função desse TAD.
 **Observação 1:** as funções estão com nome se referindo a uma ABB, uma vez que, no início do projeto, foi planejada a implementação de uma ABB, mas, com o desenvolvimento do sistema, escolheu-se uma AVL no lugar, a fim de evitar a degeneração da árvore.
 
 **Observação 2:** A AVL é indexada por código da atividade.
+
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
 
 ## Fluxos do Sistema
 
@@ -465,6 +526,12 @@ flowchart TD
     B --> C[Terminar a Leitura do Arquivo]
 ```
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
+
 ### Invariantes
 
 A seguir há uma tabela com as invariantes do sistema.
@@ -479,21 +546,32 @@ A seguir há uma tabela com as invariantes do sistema.
 | Eventos do histórico permanecem íntegros após a liberação de nós | Como o histórico armazena seus dados de forma independente das outras estruturas, ao liberar os nós de outras estruturas, o histórico não é afetado. |
 | Operação inválida não modifica árvore, listas, filas nem histórico | Caso haja algum tipo de operação inválida, como operações com erros nos parâmetros ou alunos duplicados, o erro é identificado, é tratado e não são chamadas funções que modificam árvores, listas, filas e históricos. |
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
+
 ## Complexidades
 
 Seja A o número de atividades, I o número de alunos na lista de inscritos e E o número de estudantes na fila de espera de uma atividade. Segue tabela de complexidades.
 
 | Operação | Custo e Justificativa | 
 | :---: | :--- |
-| Busca e inserção na AVL |	*O(h)*, já que é uma árvore. Como foi implementada uma AVL no lugar de uma ABB, a complexidade, no pior caso, é *O(log A)*. |
-| Percurso em ordem na AVL | *O(A)*, pois são visitadas todas as atividades. |
-| Inserção no fim da lista ou fila | *O(1)*, pois há um ponteiro no fim da lista ou da fila. |
-| Verificação de aluno duplicado na atividade	| *O(I + E)*, pois antes de inscrever um aluno, toda a lista e toda a fila são verificadas para saber se aquele aluno já está em uma dessas estruturas. |
-| Cancelamento por matrícula de um aluno | *O(I + E)*, pois, no pior caso, é preciso percorrer toda a lista e a fila para procurar a matrícula. |
-| Promoção de um aluno do início da fila | *O(1)*, pois há um ponteiro para remover um aluno do início da fila e também há um ponteiro para colocar ele no fim da lista. |
-| Promoção de k alunos após aumento da capacidade de uma atividade | *O(k)*, pois são feitas k remoções no início da fila e k inserções no fim da lista (ambas operações sendo O(1)). |
-| Inserção de um evento no histórico | *O(1)*, pois há um ponteiro que aponta para o fim do histórico e consegue fazer o registro do evento. |
+| Busca e inserção na AVL |	$O(h)$, já que é uma árvore. Como foi implementada uma AVL no lugar de uma ABB, a complexidade, no pior caso, é $O(log A)$. |
+| Percurso em ordem na AVL | $O(A)$, pois são visitadas todas as atividades. |
+| Inserção no fim da lista ou fila | $O(1)$, pois há um ponteiro no fim da lista ou da fila. |
+| Verificação de aluno duplicado na atividade | $O(I + E)$, pois antes de inscrever um aluno, toda a lista e toda a fila são verificadas para saber se aquele aluno já está em uma dessas estruturas. |
+| Cancelamento por matrícula de um aluno | $O(I + E)$, pois, no pior caso, é preciso percorrer toda a lista e a fila para procurar a matrícula. |
+| Promoção de um aluno do início da fila | $O(1)$, pois há um ponteiro para remover um aluno do início da fila e também há um ponteiro para colocar ele no fim da lista. |
+| Promoção de k alunos após aumento da capacidade de uma atividade | $O(k)$, pois são feitas k remoções no início da fila e k inserções no fim da lista (ambas operações sendo $O(1)$). |
+| Inserção de um evento no histórico | $O(1)$, pois há um ponteiro que aponta para o fim do histórico e consegue fazer o registro do evento. |
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
 
 ## Tabela de Testes
 
@@ -547,6 +625,12 @@ Para demonstrar a execução de comandos pelo sistema, foram feitos 5 testes (t0
 
 ![](./assets/GH-t05.out.png)
 
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
+
 ## Instruções de Execução
 
 Para compilar o código e executar um arquivo deve-se fazer:
@@ -568,6 +652,12 @@ mkdir -Force bin
 gcc -std=c11 -Wall -Wextra -Wpedantic -O2 src/main.c src/atividade.c src/abb.c src/lista.c src/fila.c src/historico.c -o bin/eventos.exe
 cmd /c ".\bin\eventos.exe < testes\t01.in > resultado.out"
 ```
+
+<div align="right">
+
+[Voltar ao Início](#sistema-de-gerenciamento-de-atividades-da-semana-universitária)
+
+</div>
 
 ## Vídeo de Execução
 
