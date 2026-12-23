@@ -2,6 +2,6 @@
 
 <div align="center">
 
-[Resumo](./README.md) | **[Documentação Técnica]**
+[ \[Resumo\] ](./README.md) | **[Documentação Técnica]**
 
 </div>
