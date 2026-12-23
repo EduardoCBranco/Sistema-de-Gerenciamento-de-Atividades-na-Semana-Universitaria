@@ -1,5 +1,11 @@
 # Sistema de Gerenciamento de Atividades da Semana Universitária
 
+<div align="center">
+
+**[ 📄 Resumo ]** | [ 🛠️ Documentação Técnica ](./DOCUMENTACAO.md)
+
+</div>
+
 ## Resumo
 
 O sistema desenvolvido em C11 tem como objetivo **gerenciar as atividades de uma Semana Universitária**. Sendo assim, ele é responsável por criar atividades, inscrever pessoas nas atividades (sendo que o aluno pode ser alocado na lista de inscritos ou na fila de espera, a depender da quantidade de vagas disponíveis), cancelar pessoas nas atividades (sendo que o aluno pode ser removido da lista de inscritos ou da fila de espera), aumentar a capacidade de atividades, promover alunos entre a fila de espera e a lista de inscritos, buscar atividades, imprimir a lista de inscritos e a fila de espera, imprimir a situação atual da árvore que contém as atividades (imprime o número de nós e a altura), gerenciar e imprimir o histórico e imprimir um relatório que mostra o resumo das atividades. O usuário consegue executar os comandos escrevendo-os em um arquivo, compilando o código e executando o programa com esse arquivo de entrada.
