@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**[ 📄 Resumo ]** | [ 🛠️ Documentação Técnica ](./DOCUMENTACAO.md)
+**[Resumo]** | [Documentação Técnica](./DOCUMENTACAO.md)
 
 </div>
 
