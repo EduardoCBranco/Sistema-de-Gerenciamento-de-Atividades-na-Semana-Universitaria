@@ -564,7 +564,7 @@ Seja A o número de atividades, I o número de alunos na lista de inscritos e E 
 | Verificação de aluno duplicado na atividade | $O(I + E)$, pois antes de inscrever um aluno, toda a lista e toda a fila são verificadas para saber se aquele aluno já está em uma dessas estruturas. |
 | Cancelamento por matrícula de um aluno | $O(I + E)$, pois, no pior caso, é preciso percorrer toda a lista e a fila para procurar a matrícula. |
 | Promoção de um aluno do início da fila | $O(1)$, pois há um ponteiro para remover um aluno do início da fila e também há um ponteiro para colocar ele no fim da lista. |
-| Promoção de k alunos após aumento da capacidade de uma atividade | $O(k)$, pois são feitas k remoções no início da fila e k inserções no fim da lista (ambas operações sendo $O(1)$). |
+| Promoção de k alunos após aumento da capacidade de uma atividade | $O(k)$, pois são feitas k remoções no início da fila e k inserções no fim da lista (ambas operações sendo O(1)). |
 | Inserção de um evento no histórico | $O(1)$, pois há um ponteiro que aponta para o fim do histórico e consegue fazer o registro do evento. |
 
 <div align="right">
